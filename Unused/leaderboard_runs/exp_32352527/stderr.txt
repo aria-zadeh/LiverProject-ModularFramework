@@ -1,0 +1,76 @@
+/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/xgboost/core.py:377: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc >= 2.28) to use future versions of XGBoost.
+Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.
+  warnings.warn(
+/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 607, in <listcomp>
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/utils/parallel.py", line 139, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_validation.py", line 854, in _fit_and_score
+    estimator = estimator.set_params(**clone(parameters, safe=False))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/pipeline.py", line 320, in set_params
+    self._set_params("steps", **kwargs)
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/utils/metaestimators.py", line 69, in _set_params
+    super().set_params(**params)
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/base.py", line 295, in set_params
+    valid_params[key].set_params(**sub_params)
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/base.py", line 283, in set_params
+    raise ValueError(
+ValueError: Invalid parameter 'under_sampling_strategy' for estimator RandomUnderSampler(random_state=67, sampling_strategy=1.0). Valid parameters are: ['random_state', 'replacement', 'sampling_strategy'].
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/gpfs/fs001/cbica/home/zadeha/Workspace/leaderboard_runs/exp_32352527/main.py", line 653, in <module>
+    search.fit(X, y)
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/base.py", line 1389, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_search.py", line 1024, in fit
+    self._run_search(evaluate_candidates)
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_search.py", line 1951, in _run_search
+    evaluate_candidates(
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_search.py", line 970, in evaluate_candidates
+    out = parallel(
+          ^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/sklearn/utils/parallel.py", line 77, in __call__
+    return super().__call__(iterable_with_config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/cbica/home/zadeha/.conda/envs/myproject/lib/python3.11/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+ValueError: Invalid parameter 'under_sampling_strategy' for estimator RandomUnderSampler(random_state=67, sampling_strategy=1.0). Valid parameters are: ['random_state', 'replacement', 'sampling_strategy'].

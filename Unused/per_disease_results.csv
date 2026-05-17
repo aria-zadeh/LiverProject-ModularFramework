@@ -1,0 +1,61 @@
+run_id,target,disease,accuracy_mean,precision_macro_mean,recall_macro_mean,f1_macro_mean,runtime_sec,trial_dir,returncode
+mcq510a_1dacb1,MCQ510A,Fatty liver,0.8922,0.5053,0.5156,,40.84,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510a_1dacb1,0
+mcq510b_b0cbb1,MCQ510B,Fibrosis,,,,,,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510b_b0cbb1,1
+mcq510c_8fd868,MCQ510C,Cirrhosis,,,,,,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510c_8fd868,1
+mcq510d_50a386,MCQ510D,Viral hepatitis,,,,,,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510d_50a386,1
+mcq510e_dcf648,MCQ510E,Autoimmune hepatitis,,,,,,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510e_dcf648,1
+mcq510f_e0d61e,MCQ510F,Other liver disease,,,,,,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510f_e0d61e,1
+
+mcq510a_0701f5,MCQ510A,Fatty liver,0.8922,0.5053,0.5156,,46.52,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510a_0701f5,0
+mcq510b_2d321e,MCQ510B,Fibrosis,0.9281,0.5059,0.8153,,32.31,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510b_2d321e,0
+mcq510c_ca528f,MCQ510C,Cirrhosis,0.9071,0.5147,0.7222,,40.35,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510c_ca528f,0
+mcq510d_422b0a,MCQ510D,Viral hepatitis,0.9424,0.5091,0.5955,,39.68,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510d_422b0a,0
+mcq510e_d0941f,MCQ510E,Autoimmune hepatitis,0.841,0.5025,0.7193,,36.5,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510e_d0941f,0
+mcq510f_3be5ab,MCQ510F,Other liver disease,0.9459,0.5113,0.5668,,41.39,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_mcq510f_3be5ab,0
+
+
+xgboost_mcq510a_f41b87,xgboost,MCQ510A,Fatty liver,0.8922,0.5053,0.5156,,31.08,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_xgboost_mcq510a_f41b87,0
+xgboost_mcq510b_312ddc,xgboost,MCQ510B,Fibrosis,0.9281,0.5059,0.8153,,27.77,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_xgboost_mcq510b_312ddc,0
+xgboost_mcq510c_f733b5,xgboost,MCQ510C,Cirrhosis,0.9071,0.5147,0.7222,,29.73,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_xgboost_mcq510c_f733b5,0
+xgboost_mcq510d_537e47,xgboost,MCQ510D,Viral hepatitis,0.9424,0.5091,0.5955,,31.13,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_xgboost_mcq510d_537e47,0
+xgboost_mcq510e_032af8,xgboost,MCQ510E,Autoimmune hepatitis,0.841,0.5025,0.7193,,30.17,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_xgboost_mcq510e_032af8,0
+xgboost_mcq510f_e76972,xgboost,MCQ510F,Other liver disease,0.9371,0.516,0.5495,,32.62,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_xgboost_mcq510f_e76972,0
+hist_gradient_boosting_classifier_mcq510a_1fc35c,hist_gradient_boosting_classifier,MCQ510A,Fatty liver,0.8879,0.5064,0.5134,,63.59,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_hist_gradient_boosting_classifier_mcq510a_1fc35c,0
+hist_gradient_boosting_classifier_mcq510b_efa5f3,hist_gradient_boosting_classifier,MCQ510B,Fibrosis,,,,,,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_hist_gradient_boosting_classifier_mcq510b_efa5f3,1
+hist_gradient_boosting_classifier_mcq510c_e8ba0b,hist_gradient_boosting_classifier,MCQ510C,Cirrhosis,0.9258,0.5138,0.6909,,41.33,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_hist_gradient_boosting_classifier_mcq510c_e8ba0b,0
+hist_gradient_boosting_classifier_mcq510d_a9683f,hist_gradient_boosting_classifier,MCQ510D,Viral hepatitis,0.9526,0.5089,0.5617,,41.53,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_hist_gradient_boosting_classifier_mcq510d_a9683f,0
+hist_gradient_boosting_classifier_mcq510e_45532d,hist_gradient_boosting_classifier,MCQ510E,Autoimmune hepatitis,0.799,0.501,0.6271,,34.54,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_hist_gradient_boosting_classifier_mcq510e_45532d,0
+hist_gradient_boosting_classifier_mcq510f_8f1d2d,hist_gradient_boosting_classifier,MCQ510F,Other liver disease,0.946,0.5141,0.5689,,47.17,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_hist_gradient_boosting_classifier_mcq510f_8f1d2d,0
+svm_mcq510a_08f54d,svm,MCQ510A,Fatty liver,0.7586,0.5046,0.5366,,136.45,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_svm_mcq510a_08f54d,0
+svm_mcq510b_cec7df,svm,MCQ510B,Fibrosis,0.9352,0.5063,0.7773,,28.9,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_svm_mcq510b_cec7df,0
+svm_mcq510c_7d3c45,svm,MCQ510C,Cirrhosis,0.9414,0.5193,0.7716,,31.42,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_svm_mcq510c_7d3c45,0
+svm_mcq510d_5781f8,svm,MCQ510D,Viral hepatitis,0.9047,0.5004,0.5061,,32.53,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_svm_mcq510d_5781f8,0
+svm_mcq510e_6d2ef5,svm,MCQ510E,Autoimmune hepatitis,0.9147,0.5036,0.6712,,30.56,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_svm_mcq510e_6d2ef5,0
+svm_mcq510f_189f2a,svm,MCQ510F,Other liver disease,0.9244,0.502,0.519,,36.58,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_svm_mcq510f_189f2a,0
+random_forest_mcq510a_dce3b4,random_forest,MCQ510A,Fatty liver,0.8532,0.5125,0.558,,68.06,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_random_forest_mcq510a_dce3b4,0
+random_forest_mcq510b_f82bd7,random_forest,MCQ510B,Fibrosis,0.9538,0.5111,0.8817,,49.76,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_random_forest_mcq510b_f82bd7,0
+random_forest_mcq510c_008334,random_forest,MCQ510C,Cirrhosis,0.9217,0.5139,0.7503,,52.59,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_random_forest_mcq510c_008334,0
+random_forest_mcq510d_f39d95,random_forest,MCQ510D,Viral hepatitis,0.9476,0.5112,0.5555,,49.8,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_random_forest_mcq510d_f39d95,0
+random_forest_mcq510e_f8c13f,random_forest,MCQ510E,Autoimmune hepatitis,0.7999,0.501,0.6276,,47.84,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_random_forest_mcq510e_f8c13f,0
+random_forest_mcq510f_f6c055,random_forest,MCQ510F,Other liver disease,0.97,0.5201,0.5549,,52.67,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_random_forest_mcq510f_f6c055,0
+fatty-liver__xgboost,xgboost,MCQ510A,Fatty liver,586,25488,0.8922303187119709,0.5053349275031079,0.5155975816144893,0.4967830536618417,29.780043125152588,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_fatty-liver__xgboost,0
+fibrosis__xgboost,xgboost,MCQ510B,Fibrosis,26,26048,0.928052502466296,0.5058515622202873,0.8153335965835965,0.4929266458530127,26.979777812957764,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_fibrosis__xgboost,0
+cirrhosis__xgboost,xgboost,MCQ510C,Cirrhosis,97,25977,0.9071097426123024,0.5146798494738286,0.7221637919220988,0.5044434481382059,28.677453994750977,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_cirrhosis__xgboost,0
+viral-hepatitis__xgboost,xgboost,MCQ510D,Viral hepatitis,126,25948,0.942434407395363,0.5091399896866138,0.5955131999420678,0.5052553036259267,30.569744110107425,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_viral-hepatitis__xgboost,0
+autoimmune-hepatitis__xgboost,xgboost,MCQ510E,Autoimmune hepatitis,33,26041,0.841031239155016,0.5025094752020202,0.7192738717093283,0.4615841748243731,30.923311710357662,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_autoimmune-hepatitis__xgboost,0
+other-liver-disease__xgboost,xgboost,MCQ510F,Other liver disease,227,25847,0.9418957972167272,0.5108724844911159,0.564752098068521,0.5092335449046178,34.07735085487366,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_other-liver-disease__xgboost,0
+fatty-liver__logistic_regression,logistic_regression,MCQ510A,Fatty liver,586,25488,0.6801514841715774,0.5105945306633876,0.5802608343727038,0.433917104521262,30.97731900215149,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_fatty-liver__logistic_regression,0
+fibrosis__logistic_regression,logistic_regression,MCQ510B,Fibrosis,26,26048,0.908717936208466,0.5047284493652083,0.7848450114075114,0.4851107757032839,29.310051202774048,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_fibrosis__logistic_regression,0
+cirrhosis__logistic_regression,logistic_regression,MCQ510C,Cirrhosis,97,25977,0.944004333922119,0.5203006351305633,0.7728568792878747,0.5247133449868898,29.807651042938232,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_cirrhosis__logistic_regression,0
+viral-hepatitis__logistic_regression,logistic_regression,MCQ510D,Viral hepatitis,126,25948,0.7737999814171721,0.5012211997768159,0.5178039663383839,0.4394949783789579,31.954965114593502,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_viral-hepatitis__logistic_regression,0
+autoimmune-hepatitis__logistic_regression,logistic_regression,MCQ510E,Autoimmune hepatitis,33,26041,0.8002131318084966,0.5016629299703411,0.6451009034751776,0.4458626682006508,30.052177906036377,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_autoimmune-hepatitis__logistic_regression,0
+other-liver-disease__logistic_regression,logistic_regression,MCQ510F,Other liver disease,227,25847,0.7699602599072997,0.5034767810501084,0.5675015634567653,0.4480592161273742,29.562041997909542,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_other-liver-disease__logistic_regression,0
+fatty-liver__random_forest,random_forest,MCQ510A,Fatty liver,586,25488,0.9036983369263428,0.5053615172676905,0.5147765327269622,0.4987769450347048,72.6643579006195,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_fatty-liver__random_forest,0
+fibrosis__random_forest,random_forest,MCQ510B,Fibrosis,26,26048,0.9252857533395078,0.5130424470454504,0.8347656707031708,0.5041311566875889,45.11458420753479,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_fibrosis__random_forest,0
+cirrhosis__random_forest,random_forest,MCQ510C,Cirrhosis,97,25977,0.9226428014770808,0.5118361550221789,0.7370241002946285,0.5040448062896815,48.38323712348938,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_cirrhosis__random_forest,0
+viral-hepatitis__random_forest,random_forest,MCQ510D,Viral hepatitis,126,25948,0.9580422117782462,0.5106275729197306,0.5449250897887586,0.5095631326117827,52.864997148513794,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_viral-hepatitis__random_forest,0
+autoimmune-hepatitis__random_forest,random_forest,MCQ510E,Autoimmune hepatitis,33,26041,0.8296331713078315,0.5014413556125769,0.6424854543785565,0.4545062950319143,47.44056510925293,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_autoimmune-hepatitis__random_forest,0
+other-liver-disease__random_forest,random_forest,MCQ510F,Other liver disease,227,25847,0.965100509187368,0.5467160053551826,0.5480807613493914,0.5279285041393299,57.40169978141785,/Users/aria207/Desktop/LiverProject/per_disease_runs/exp_other-liver-disease__random_forest,0
+
+
+

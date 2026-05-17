@@ -1,0 +1,45 @@
+Dropped missing numeric cols: ['INDFMPIR', 'LBDGLUSI', 'PAD800', 'SEQN', 'WTPH2YR', 'WTPH2YR_x', 'WTPH2YR_y']
+Dropped missing categorical cols: ['MCQ160L', 'MCQ170L', 'MCQ510A', 'MCQ510B', 'MCQ510D', 'MCQ510E', 'MCQ510F', 'PAD790U', 'PAD810U']
+[0 1]
+Dummy accuracy (majority class): 0.9962798218970168
+Dummy F1_macro (majority baseline): 0.4990682211781185
+Fitting 4 folds for each of 10 candidates, totalling 40 fits
+Best hyperparameters:
+
+[HYBRID] CV means:
+  accuracy            : 0.9688 ± 0.0110
+  precision_macro     : 0.5307 ± 0.0114
+  recall_macro        : 0.7498 ± 0.1250
+  f1_macro            : 0.5477 ± 0.0210
+
+[RAND_UNDER] CV means:
+  accuracy            : 0.8766 ± 0.0586
+  precision_macro     : 0.5127 ± 0.0060
+  recall_macro        : 0.7951 ± 0.0870
+  f1_macro            : 0.4919 ± 0.0273
+Best hyperparameters:
+  sampler_under__sampling_strategy: 0.6
+  sampler_over__sampling_strategy: 0.9
+  sampler_over__k_neighbors: 7
+  estimator__tree_method: hist
+  estimator__subsample: 1.0
+  estimator__scale_pos_weight: 1.5
+  estimator__reg_lambda: 1
+  estimator__reg_alpha: 0
+  estimator__n_estimators: 500
+  estimator__min_child_weight: 3
+  estimator__max_depth: 5
+  estimator__max_delta_step: 0
+  estimator__learning_rate: 0.1
+  estimator__gamma: 1
+  estimator__eval_metric: aucpr
+  estimator__colsample_bytree: 0.8
+Classification CV results:
+ accuracy                      : 0.9071 ± 0.0526
+ precision_macro               : 0.5147 ± 0.0118
+ recall_macro                  : 0.7222 ± 0.1321
+ f1_macro                      : 0.5044 ± 0.0337
+Model saved to artifacts/model.pkl
+Total runtime: 34.42 seconds
+Results appended to artifacts/result_table.csv
+

@@ -1,0 +1,35 @@
+Dropped missing numeric cols: ['LBDGLUSI', 'PAD800', 'SEQN', 'WTPH2YR', 'WTPH2YR_x', 'WTPH2YR_y']
+Dropped missing categorical cols: ['MCQ160L', 'MCQ170L', 'MCQ510A', 'MCQ510B', 'MCQ510C', 'MCQ510D', 'MCQ510E', 'MCQ510F', 'PAD790U', 'PAD810U']
+[0 1]
+Dummy accuracy (majority class): 0.958886249536152
+Best hyperparameters:
+
+[HYBRID] CV means:
+  accuracy            : 0.6866 ± 0.0091
+  precision_macro     : 0.5228 ± 0.0030
+  recall_macro        : 0.6254 ± 0.0153
+  f1_macro            : 0.4685 ± 0.0070
+
+[RAND_UNDER] CV means:
+  accuracy            : 0.6544 ± 0.0870
+  precision_macro     : 0.5238 ± 0.0092
+  recall_macro        : 0.6273 ± 0.0407
+  f1_macro            : 0.4554 ± 0.0445
+Best hyperparameters:
+  sampler_under__sampling_strategy: 0.6
+  sampler_over__sampling_strategy: 0.9
+  sampler_over__k_neighbors: 7
+  estimator__solver: saga
+  estimator__penalty: elasticnet
+  estimator__max_iter: 500
+  estimator__l1_ratio: 0.5
+  estimator__class_weight: balanced
+  estimator__C: 10
+Classification CV results:
+ accuracy                      : 0.6209 ± 0.0225
+ precision_macro               : 0.5142 ± 0.0019
+ recall_macro                  : 0.5849 ± 0.0109
+ f1_macro                      : 0.4326 ± 0.0101
+Model saved to artifacts_logistic_regression/model.pkl
+Total runtime: 137.60 seconds
+

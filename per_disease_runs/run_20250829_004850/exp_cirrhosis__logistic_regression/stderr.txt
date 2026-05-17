@@ -1,0 +1,75 @@
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:516: FitFailedWarning: 
+12 fits failed out of a total of 40.
+The score on these train-test partitions for these parameters will be set to nan.
+If these failures are not expected, you can try to debug them by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+12 fits failed with the following error:
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_validation.py", line 859, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/imblearn/pipeline.py", line 526, in fit
+    self._final_estimator.fit(Xt, yt, **last_step_params["fit"])
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/base.py", line 1365, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_classification_threshold.py", line 135, in fit
+    self._fit(X, y, **params)
+  File "/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_classification_threshold.py", line 795, in _fit
+    raise ValueError(
+ValueError: The provided estimator makes constant predictions. Therefore, it is impossible to optimize the decision threshold.
+
+  warnings.warn(some_fits_failed_message, FitFailedWarning)
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/model_selection/_search.py:1135: UserWarning: One or more of the test scores are non-finite: [0.50597515        nan        nan 0.51375679 0.50941661 0.48322587
+ 0.5139388  0.5247403         nan 0.50603404]
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(

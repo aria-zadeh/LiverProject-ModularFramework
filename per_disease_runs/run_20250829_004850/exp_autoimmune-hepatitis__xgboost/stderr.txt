@@ -1,0 +1,52 @@
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [0, 2] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
+/opt/homebrew/Caskroom/miniforge/base/envs/myproject/lib/python3.11/site-packages/sklearn/preprocessing/_encoders.py:246: UserWarning: Found unknown categories in columns [4] during transform. These unknown categories will be encoded as all zeros
+  warnings.warn(
