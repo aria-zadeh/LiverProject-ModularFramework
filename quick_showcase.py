@@ -1,6 +1,8 @@
-# quick_showcase.py
-# Runs diseases × models, writes metrics from artifacts/result_table.csv,
-# makes MANY figures, and isolates each full sweep into its own timestamped run folder.
+"""
+Runs every disease target × every model, parses metrics from each run's
+result_table.csv, generates per-run and summary figures, and isolates each
+sweep in its own timestamped folder under per_disease_runs/.
+"""
 
 import argparse, os, sys, csv, shutil, subprocess, warnings
 from pathlib import Path
@@ -11,7 +13,6 @@ ROOT = Path(__file__).resolve().parent
 MAIN = ROOT / "main.py"
 BASE_CFG = ROOT / "config.py"
 
-# ---- choose diseases (target col, pretty name) ----
 DISEASES = [
     ("MCQ510A", "Fatty liver"),
     ("MCQ510B", "Fibrosis"),
@@ -21,7 +22,6 @@ DISEASES = [
     ("MCQ510F", "Other liver disease"),
 ]
 
-# ---- default models (you can override with --models ...) ----
 DEFAULT_MODELS = ["xgboost", "logistic_regression", "random_forest"]
 
 def _load_module(path: Path, name="cfg"):
@@ -44,6 +44,9 @@ def _build_excludes(base_cfg, target):
     more.discard(target)
     return sorted(base_ex.union(more))
 
+
+
+
 def _render_config_overrides(base_text: str, overrides: dict) -> str:
     lines = [base_text.rstrip(), "", "### --- AUTO OVERRIDES ---"]
     for k, v in overrides.items():
@@ -51,12 +54,11 @@ def _render_config_overrides(base_text: str, overrides: dict) -> str:
     lines.append("")
     return "\n".join(lines)
 
-# ---------- RUN CONTAINER (new folder every time) ----------
+
 def new_run_root():
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     run_root = ROOT / "per_disease_runs" / f"run_{ts}"
     run_root.mkdir(parents=True, exist_ok=False)
-    # update a "latest" symlink for quick access
     latest = ROOT / "per_disease_runs" / "latest"
     try:
         if latest.exists() or latest.is_symlink():
@@ -66,7 +68,7 @@ def new_run_root():
         pass
     return run_root
 
-# ---------- ONE TRAIN/EVAL ----------
+
 def run_one(run_root: Path, model_name: str, target_col: str, disease_name: str):
     base_cfg_text = BASE_CFG.read_text(encoding="utf-8")
     base_cfg = _load_module(BASE_CFG, name="base_cfg")
@@ -78,7 +80,7 @@ def run_one(run_root: Path, model_name: str, target_col: str, disease_name: str)
     overrides = {
         "target": target_col,
         "exclude_columns": excludes,
-        "output_dir": "artifacts",               # keep models/plots in exp_dir/artifacts
+        "output_dir": "artifacts",
         "model_type": "classification",
         "model": model_name,
     }
@@ -91,7 +93,6 @@ def run_one(run_root: Path, model_name: str, target_col: str, disease_name: str)
     (exp_dir / "stdout.txt").write_text(proc.stdout, encoding="utf-8")
     (exp_dir / "stderr.txt").write_text(proc.stderr, encoding="utf-8")
 
-    # parse metrics from artifacts/result_table.csv (robust, no regex)
     import pandas as pd, numpy as np
     art = exp_dir / "artifacts"
     rt = art / "result_table.csv"
@@ -106,7 +107,6 @@ def run_one(run_root: Path, model_name: str, target_col: str, disease_name: str)
         except Exception:
             pass
 
-    # label counts (for context + figures)
     df_all = _read_data(base_cfg)
     df_all[target_col] = pd.to_numeric(df_all[target_col], errors="coerce")
     df_lbl = df_all.dropna(subset=[target_col]).copy()
@@ -125,7 +125,6 @@ def run_one(run_root: Path, model_name: str, target_col: str, disease_name: str)
         **m
     }
 
-    # Per-run behavior figs (confusion, ROC/PR/calibration, score hist, importances, multivar pairs)
     try:
         _per_run_figs(run_root, exp_dir, df_all, target_col, disease_name, model_name)
     except Exception as e:
@@ -133,7 +132,7 @@ def run_one(run_root: Path, model_name: str, target_col: str, disease_name: str)
 
     return rec
 
-# ---------- PER-RUN FIGS ----------
+
 def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model):
     import pandas as pd, numpy as np, matplotlib.pyplot as plt, joblib
     from sklearn.metrics import confusion_matrix, RocCurveDisplay, PrecisionRecallDisplay, roc_auc_score, average_precision_score
@@ -142,18 +141,15 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
     figs = run_root / "figures"
     figs.mkdir(exist_ok=True)
 
-    # load trained pipeline
     cfg_run = _load_module(exp_dir / "config.py", "run_cfg")
     model_pkl = exp_dir / "artifacts" / getattr(cfg_run, "model_file", "model.pkl")
     if not model_pkl.exists(): model_pkl = exp_dir / "artifacts" / "model.pkl"
     if not model_pkl.exists(): return
     pipe = joblib.load(model_pkl)
 
-    # prep data (drop rows without label)
     df = df_all.dropna(subset=[target]).copy()
     y = df[target].astype(int).values
 
-    # predictions and scores
     try:
         yhat = pipe.predict(df)
     except Exception:
@@ -167,7 +163,6 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
     else:
         scores = None
 
-    # ---- Confusion matrix
     try:
         cm = confusion_matrix(y, yhat)
         plt.figure(figsize=(4.6,4))
@@ -182,7 +177,6 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
     except Exception:
         pass
 
-    # ---- ROC, PR, Calibration, Score histogram, Threshold sweep
     if scores is not None and len(set(y))==2 and y.sum()>0 and (1-y).sum()>0:
         try:
             plt.figure(figsize=(4.8,4))
@@ -213,7 +207,6 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
             plt.legend(); plt.tight_layout()
             plt.savefig(figs / f"scores__{_slug(disease)}__{model}.png", dpi=200); plt.close()
         except Exception: pass
-        # Threshold sweep (F1 vs threshold)
         try:
             import numpy as np
             ts = np.linspace(0,1,101)
@@ -235,7 +228,6 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
         except Exception:
             pass
 
-    # ---- Feature importance / coefficients (top 15; permutation fallback)
     try:
         import numpy as np, matplotlib.pyplot as plt
         names = None
@@ -252,7 +244,6 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
             import numpy as np
             vals = np.abs(np.ravel(inner.coef_))
         if vals is None:
-            # permutation importance on a small subsample for speed
             from sklearn.inspection import permutation_importance
             sub = df.sample(min(2000, len(df)), random_state=42)
             X = sub.drop(columns=[target]); ysub = sub[target]
@@ -268,7 +259,6 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
     except Exception:
         pass
 
-    # ---- Multivariable clinical plots (useful pairs; hexbin + class overlay)
     lab_names = {
         "LBXALT": "ALT (U/L)", "LBXAST": "AST (U/L)", "LBXGGT": "GGT (U/L)",
         "LBXGLU": "Glucose (mg/dL)", "BMXBMI": "BMI (kg/m²)", "RIDAGEYR": "Age (y)",
@@ -288,11 +278,9 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
         if a in df.columns and b in df.columns:
             dd = df[[a,b,target]].dropna()
             if len(dd) < 30: continue
-            # density backdrop
             import matplotlib.pyplot as plt
             plt.figure(figsize=(5.8,4.5))
             plt.hexbin(dd[a], dd[b], gridsize=35, mincnt=1)
-            # overlay class points
             m1 = dd[dd[target]==1]; m0 = dd[dd[target]==0]
             plt.scatter(m1[a], m1[b], s=10, alpha=0.7, label="Label 1")
             plt.scatter(m0[a], m0[b], s=8, alpha=0.4, label="Label 0")
@@ -301,7 +289,6 @@ def _per_run_figs(run_root: Path, exp_dir: Path, df_all, target, disease, model)
             plt.legend(); plt.tight_layout()
             plt.savefig(figs / f"pair_{a}_{b}__{_slug(disease)}.png", dpi=200); plt.close()
 
-# ---------- SUMMARY FIGS ----------
 def summary_figs(run_root: Path):
     import pandas as pd, numpy as np, matplotlib.pyplot as plt
     csv_path = run_root / "per_disease_results.csv"
@@ -313,7 +300,6 @@ def summary_figs(run_root: Path):
     figs = run_root / "figures"
     figs.mkdir(exist_ok=True)
 
-    # F1 by disease × model
     plt.figure(figsize=(12,5))
     order = sorted(df["disease"].unique().tolist())
     models = sorted(df["model"].unique().tolist())
@@ -326,7 +312,6 @@ def summary_figs(run_root: Path):
     plt.legend(); plt.tight_layout()
     plt.savefig(figs / "bar_f1_by_disease_by_model.png", dpi=200); plt.close()
 
-    # Best model per disease (by F1): accuracy/precision/recall/F1 bars
     keep = df.sort_values(["disease","f1_macro_mean"], ascending=[True,False]).drop_duplicates("disease")
     if not keep.empty:
         plt.figure(figsize=(10,5))
@@ -339,7 +324,6 @@ def summary_figs(run_root: Path):
         plt.legend(ncol=2); plt.tight_layout()
         plt.savefig(figs / "bar_metrics_best_model_per_disease.png", dpi=200); plt.close()
 
-    # Labs correlation heatmap (Spearman)
     try:
         base_cfg = _load_module(BASE_CFG, "base_cfg")
         df_all = _read_data(base_cfg)
@@ -359,7 +343,6 @@ def summary_figs(run_root: Path):
     except Exception:
         pass
 
-# ---------- MAIN ----------
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="*", help="models to run, e.g. xgboost svm random_forest hist_gradient_boosting_classifier")
@@ -373,7 +356,6 @@ def main():
     run_root = new_run_root()
     print(f"[quick_showcase] Writing to {run_root}")
 
-    # CSV within this run only (fresh folder each time)
     csv_path = run_root / "per_disease_results.csv"
     with csv_path.open("w", newline="") as f:
         csv.writer(f).writerow([
@@ -387,7 +369,6 @@ def main():
         for model_name in models:
             for tcol, name in targets:
                 rec = run_one(run_root, model_name, tcol, name)
-                # tag the repeat index in run_id to avoid collisions
                 rec["run_id"] = f"{rec['run_id']}__rep{r+1}"
                 with csv_path.open("a", newline="") as f:
                     csv.writer(f).writerow([
@@ -400,7 +381,6 @@ def main():
                 status = "OK" if rec["returncode"]==0 else "FAIL"
                 print(f"{name:22s} × {model_name:24s} → {status}  F1={rec.get('f1_macro_mean')}  Acc={rec.get('accuracy_mean')}")
 
-    # make summary figs for this run
     summary_figs(run_root)
     print(f"\nCSV → {csv_path}")
     print(f"Figures → {run_root / 'figures'}")

@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
-# figs_all_diseases.py
 """
-Generate additional cross-disease figures with human-readable labels.
-- Reads data path from config.data_dir
-- Saves figures to ./extra_figures (or --out)
-Figures:
- 1) Elastography (kPa) by reported liver condition (boxplot)
- 2) Prevalence by condition (counts and %)
- 3) Heatmap of standardized mean differences (labs vs controls) per condition
- 4) Multi-panel boxplots for key labs across conditions
+Cross-disease figures: elastography boxplot, prevalence bars, lab SMD heatmap,
+and per-lab boxplots. Reads data path from config.data_dir; saves PNGs to
+./extra_figures (or --out).
 """
 
 import argparse
@@ -19,7 +13,6 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# ----------------------- setup & helpers -----------------------
 DISEASES = [
     ("MCQ510A", "Fatty liver"),
     ("MCQ510B", "Fibrosis"),
@@ -29,7 +22,6 @@ DISEASES = [
     ("MCQ510F", "Other liver disease"),
 ]
 
-# nice labels for variables if columns exist
 FEATURE_LABEL = {
     "LUXSMED": "Liver stiffness (kPa) — LUXSMED",
     "LBXALT": "ALT (U/L)",
@@ -64,7 +56,7 @@ def pooled_sd(x, y):
     return np.sqrt(((nx - 1) * sx2 + (ny - 1) * sy2) / (nx + ny - 2))
 
 def smd(pos, neg):
-    # standardized mean difference (Cohen's d using pooled SD)
+    # Cohen's d using pooled SD
     pos = np.asarray(pos, dtype=float)
     neg = np.asarray(neg, dtype=float)
     if len(pos) == 0 or len(neg) == 0:
@@ -74,7 +66,7 @@ def smd(pos, neg):
         return np.nan
     return (np.nanmean(pos) - np.nanmean(neg)) / sd
 
-# ----------------------- figures -----------------------
+
 def fig_elastography_by_condition(df, outdir):
     if "LUXSMED" not in df.columns:
         return
@@ -125,9 +117,8 @@ def fig_prevalence_by_condition(df, outdir):
     plt.close()
 
 def fig_smd_heatmap(df, outdir):
-    # compute SMD of each lab for each disease: pos(=1) vs neg(=0)
     labs = safe_cols(df, list(FEATURE_LABEL.keys()))
-    labs = [c for c in labs if c != "LUXSMED"]  # keep labs; stiffness plotted elsewhere
+    labs = [c for c in labs if c != "LUXSMED"]
     labs = labs or []
     if not labs:
         return
@@ -189,7 +180,6 @@ def fig_multi_box_labs(df, outdir):
     plt.savefig(outdir / "labs_by_condition_boxpanels.png", dpi=200)
     plt.close()
 
-# ----------------------- main -----------------------
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=str, default="extra_figures", help="output folder for PNGs")
@@ -204,7 +194,6 @@ def main():
     outdir = root / args.out
     outdir.mkdir(parents=True, exist_ok=True)
 
-    # harmonize target columns to numeric and drop weird codes
     for tcol, _name in DISEASES:
         if tcol in df.columns:
             df[tcol] = pd.to_numeric(df[tcol], errors="coerce")

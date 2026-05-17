@@ -1,10 +1,9 @@
-# estimate_cost.py
 import config
 
 def sampler_space():
     if getattr(config, "sampler_params", None) is None:
         return 1
-    # if you're using "hybrid_under_smote"
+    # assumes hybrid_under_smote
     u = len(config.sampler_params.get("under_sampling_strategy", []))
     o = len(config.sampler_params.get("over_sampling_strategy", []))
     k = len(config.sampler_params.get("smote_k_neighbors", []))
@@ -25,7 +24,6 @@ def threshold_inner():
 if config.search_type == "random":
     search_points = config.random_search_n_iter
 else:
-    # rough upper bound: product of lengths in the selected model grid
     grid = config.param_grids.get(config.model, {})
     from functools import reduce
     from operator import mul

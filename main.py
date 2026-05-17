@@ -1,20 +1,16 @@
 import warnings
 
-# stash the real showwarning
 _original_showwarning = warnings.showwarning
 
 
 def _squelch_unknown_categories(
     message, category, filename, lineno, file=None, line=None
 ):
-    # drop only that OneHotEncoder UserWarning
     if category is UserWarning and "Found unknown categories" in str(message):
         return
-    # otherwise, do the normal thing
     _original_showwarning(message, category, filename, lineno, file, line)
 
 
-# override the warning printer
 warnings.showwarning = _squelch_unknown_categories
 import os
 import joblib
@@ -100,7 +96,6 @@ def _cross_validate_compat(
     Works on both old (has fit_params) and new (no fit_params) sklearn.
     """
     try:
-        # Old sklearn (accepts fit_params)
         return _sk_cross_validate(
             estimator,
             X,
@@ -113,7 +108,6 @@ def _cross_validate_compat(
             **kwargs,
         )
     except TypeError as e:
-        # New sklearn (fit_params removed)
         if "unexpected keyword argument 'fit_params'" in str(e):
             return _sk_cross_validate(
                 estimator,
@@ -124,7 +118,6 @@ def _cross_validate_compat(
                 cv=cv,
                 n_jobs=n_jobs,
                 verbose=verbose,
-                # no fit_params here
                 **kwargs,
             )
         raise
@@ -138,27 +131,22 @@ df = pd.read_csv(config.data_dir, na_values=["?"])
 df[config.target] = pd.to_numeric(df[config.target], errors="coerce")
 df = df.dropna(subset=[config.target])
 
-# Drop excludes if they exist
 if config.exclude_columns:
     cols_to_drop = [c for c in config.exclude_columns if c in df.columns]
     if cols_to_drop:
         df = df.drop(columns=cols_to_drop)
 
-# Then select columns if specified
 if config.select_columns:
     df = df[config.select_columns + [config.target]]
 
 _label_blocklist = {config.target, "target"}
 
-# Start from config lists but drop any labels
 clean_num_cols = [c for c in config.NUMERICAL_COLUMNS if c not in _label_blocklist]
 clean_cat_cols = [c for c in config.CATEGORICAL_COLUMNS if c not in _label_blocklist]
 
-# Keep only the ones that actually exist in the current df (after select_columns / excludes)
 existing_num_cols = [c for c in clean_num_cols if c in df.columns]
 existing_cat_cols = [c for c in clean_cat_cols if c in df.columns]
 
-# Log missing (post-clean), so the message doesn’t complain about the target
 miss_num = set(clean_num_cols) - set(existing_num_cols)
 miss_cat = set(clean_cat_cols) - set(existing_cat_cols)
 if miss_num:
@@ -173,7 +161,6 @@ num_imputer = SimpleImputer(strategy=config.imputation_strategy)
 cat_imputer = SimpleImputer(strategy="most_frequent")
 
 
-# 1) build numeric sub‐pipeline
 numeric_steps = [("imputer", num_imputer)]
 if config.enable_scaling:
     if config.scaler_type == "standard":
@@ -184,7 +171,6 @@ if config.enable_scaling:
         numeric_steps.append(("scaler", RobustScaler()))
 numeric_transformer = Pipeline(numeric_steps)
 
-# 2) build categorical sub‐pipeline
 cat_steps = [("imputer", cat_imputer)]
 if config.enable_encoding:
     if config.d_encoding_type == "onehot":
@@ -196,7 +182,7 @@ if config.enable_encoding:
                 ),
             )
         )
-    else:  # ordinal
+    else:
         cat_steps.append(
             (
                 "encoder",
@@ -205,7 +191,6 @@ if config.enable_encoding:
         )
 categorical_transformer = Pipeline(cat_steps)
 
-# 3) combine into preprocessor
 preprocessor = ColumnTransformer(
     [
         ("num", numeric_transformer, num_cols),
@@ -238,12 +223,10 @@ preprocessor = ColumnTransformer(
 
 if config.enable_outlier_removal:
     if config.outlier_method == "iqr":
-        # only on numeric cols
         num_cols = df.select_dtypes(include="number")
         Q1 = num_cols.quantile(0.25)
         Q3 = num_cols.quantile(0.75)
         IQR = Q3 - Q1
-        # keep rows where every numeric col is within [Q1–1.5·IQR, Q3+1.5·IQR]
         mask = ~((num_cols < (Q1 - 1.5 * IQR)) | (num_cols > (Q3 + 1.5 * IQR))).any(
             axis=1
         )
@@ -252,14 +235,12 @@ if config.enable_outlier_removal:
 X = df.drop(columns=[target])
 y = df[target]
 
-# Drop any stray label-like columns from features (e.g., the loader’s 'target')
 if "target" in X.columns and "target" != config.target:
     X = X.drop(columns=["target"])
 
 print(np.unique(y))
 
 
-# 2. Instantiate estimator
 def get_estimator(name):
     mapping = {
         "linear_regression": LinearRegression,
@@ -281,7 +262,6 @@ def get_estimator(name):
     return mapping[name]()
 
 
-# assume X, y are your features and binary target array
 dummy = DummyClassifier(strategy="most_frequent")
 scores = cross_val_score(dummy, X, y, cv=5, scoring="accuracy")
 print("Dummy accuracy (majority class):", scores.mean())
@@ -297,9 +277,9 @@ if use_thresh:
     estimator = TunedThresholdClassifierCV(
         estimator,
         scoring=getattr(config, "threshold_scoring", "balanced_accuracy"),
-        thresholds=getattr(config, "threshold_grid", 100),  # int or list
-        response_method="auto",  # uses predict_proba if available, else decision_function
-        cv=None,  # TunedThresholdCV does its own 5-fold by default
+        thresholds=getattr(config, "threshold_grid", 100),
+        response_method="auto",
+        cv=None,
         refit=True,
         n_jobs=getattr(config, "n_jobs", None),
     )
@@ -310,7 +290,6 @@ if hasattr(estimator, "random_state"):
     estimator.set_params(random_state=config.random_state)
 
 
-# 3. Build preprocessing and feature-selection steps
 steps = [
     ("preprocessor", preprocessor),
 ]
@@ -320,7 +299,6 @@ if config.enable_polynomial:
     steps.append(("poly", PolynomialFeatures(degree=config.degree, include_bias=False)))
 
 
-# 3) inject sampler if requested
 if config.pipeline_type == "imbalanced_learn" and config.sampling:
     sampler_name = str(config.sampling).lower()
     if sampler_name == "smote":
@@ -397,11 +375,10 @@ if config.pipeline_type == "imbalanced_learn" and config.sampling:
             )
         )
     elif sampler_name == "hybrid_under_smote":
-        # light undersample negatives first, then oversample positives to balance
         under_ratio = getattr(
             config, "hybrid_under_ratio", 0.5
-        )  # keep ~50% of negatives
-        over_ratio = getattr(config, "hybrid_over_ratio", 1.0)  # end near 1:1
+        )
+        over_ratio = getattr(config, "hybrid_over_ratio", 1.0)
         steps.append(
             (
                 "sampler_under",
@@ -425,7 +402,6 @@ if config.pipeline_type == "imbalanced_learn" and config.sampling:
         raise ValueError(f"Unknown sampling option: {config.sampling}")
 
 
-# 3.5 Feature selection
 if config.feature_method == "kbest":
     steps.append(("var_thresh", VarianceThreshold(threshold=0.0)))
     func = (
@@ -445,11 +421,8 @@ elif config.feature_method == "percentile":
     steps.append(("percentile", SelectPercentile(percentile=config.percentile)))
 
 
-# --- SAFETY: drop any None steps so GridSearch can't touch them ---
 steps = [(name, est) for (name, est) in steps if est is not None]
 
-
-# 4. Create pipeline (append model placeholder)
 
 cache = Memory(None, verbose=0)
 
@@ -497,7 +470,6 @@ def build_pipeline_with_sampling(sampling_mode):
     return Pipeline(local_steps + [("model", estimator)], memory=cache)
 
 
-# quick A/B (no param search), uses your CV + metrics list
 if getattr(config, "quick_compare_sampling", True):
     import numpy as np
     from sklearn.model_selection import cross_validate
@@ -526,8 +498,6 @@ if getattr(config, "quick_compare_sampling", True):
             results_messages += f"  {m:20s}: {np.mean(v):.4f} ± {np.std(v):.4f}\n"
 
 
-# 1) Build the model’s param grid
-# 5. Prepare hyperparameter grid for Grid/RandomizedSearchCV
 if config.model == "logistic_regression":
     vals = config.param_grids.get("logistic_regression", {})
     Cs = vals.get("C", [1.0])
@@ -535,9 +505,8 @@ if config.model == "logistic_regression":
     cw = vals.get("class_weight", ["balanced"])
     l1_ratios = [r for r in vals.get("l1_ratio", []) if r is not None]
 
-    # Three compatible sub-grids:
+    # liblinear: l1/l2 (binary), no elasticnet. saga: l1/l2/elasticnet (l1_ratio only with elasticnet).
     param_grid = [
-        # liblinear supports l1/l2 (binary), no elasticnet, no l1_ratio
         {
             "model__solver": ["liblinear"],
             "model__penalty": ["l1", "l2"],
@@ -545,7 +514,6 @@ if config.model == "logistic_regression":
             "model__max_iter": iters,
             "model__class_weight": cw,
         },
-        # saga supports l1/l2 (still no l1_ratio)
         {
             "model__solver": ["saga"],
             "model__penalty": ["l1", "l2"],
@@ -553,7 +521,6 @@ if config.model == "logistic_regression":
             "model__max_iter": iters,
             "model__class_weight": cw,
         },
-        # elasticnet ONLY with saga, and ONLY here do we expose l1_ratio
         {
             "model__solver": ["saga"],
             "model__penalty": ["elasticnet"],
@@ -564,16 +531,12 @@ if config.model == "logistic_regression":
         },
     ]
 else:
-    # default: build from the config dict as before
     param_grid = {
         f"model__{param}": values
         for param, values in config.param_grids.get(config.model, {}).items()
     }
 
-# (keep your sampler param injection after this so it augments param_grid)
 
-
-# ---- place this RIGHT AFTER param_grid is created ----
 def _inject_sampler_params(param_grid, steps, sampling, sampler_params):
     if not sampling or not sampler_params:
         return param_grid
@@ -586,16 +549,12 @@ def _inject_sampler_params(param_grid, steps, sampling, sampler_params):
 
     def _apply(grid_dict):
         if has_single:
-            # single-step samplers live at "sampler__*"
             if samp in {"random_under", "random_over"}:
-                # unify to the estimator's true param name
-                # prefer an explicit 'sampling_strategy' if provided,
-                # else map the hybrid keys to the single estimator:
                 ss = sampler_params.get("sampling_strategy")
                 if ss is None:
                     if samp == "random_under":
                         ss = sampler_params.get("under_sampling_strategy")
-                    else:  # random_over
+                    else:
                         ss = sampler_params.get("over_sampling_strategy")
                 if ss is not None:
                     grid_dict["sampler__sampling_strategy"] = ss
@@ -619,13 +578,11 @@ def _inject_sampler_params(param_grid, steps, sampling, sampler_params):
                     grid_dict["sampler__n_neighbors"] = nn
 
             elif samp in {"smote_tomek", "smote_enn"}:
-                # these wrap SMOTE inside; only k_neighbors belongs under smote
                 kn = sampler_params.get("k_neighbors")
                 if kn is not None:
                     grid_dict["sampler__smote__k_neighbors"] = kn
 
         elif has_hybrid:
-            # two-step: RandomUnderSampler then SMOTE
             under_list = sampler_params.get("under_sampling_strategy")
             over_list = sampler_params.get("over_sampling_strategy")
             k_list = sampler_params.get("smote_k_neighbors") or sampler_params.get(
@@ -650,7 +607,6 @@ param_grid = _inject_sampler_params(
     config.sampling,
     getattr(config, "sampler_params", None),
 )
-# ---- continue with scoring/search setup below ----
 
 
 def _remap_grid_for_threshold_tuner(pg, enabled):
@@ -674,9 +630,7 @@ def _remap_grid_for_threshold_tuner(pg, enabled):
 param_grid = _remap_grid_for_threshold_tuner(param_grid, use_thresh)
 
 
-# --- add feature-selection tuning keys to param_grid (ONLY the chosen method) ---
 def _pg_add(pg, key, values):
-    # Add a param to dict-or-list param_grid
     if isinstance(pg, list):
         for g in pg:
             g[key] = values
@@ -687,10 +641,7 @@ def _pg_add(pg, key, values):
 
 if getattr(config, "enable_feature_tuning", False):
     if config.feature_method == "kbest":
-        # ensure k ≤ n_features_after_preprocessing (keep "all")
-        preprocessor.fit(
-            X
-        )  # just to count columns after OHE; pipeline will refit per fold
+        preprocessor.fit(X)
         n_feats = preprocessor.transform(X.iloc[:1]).shape[1]
         raw_ks = getattr(config, "kbest_grid", [10, 20, 40, "all"])
         ks = [
@@ -703,18 +654,14 @@ if getattr(config, "enable_feature_tuning", False):
 
     elif config.feature_method == "percentile":
         percs = getattr(config, "percentile_grid", [5, 10, 20, 30, 50, 100])
-        # Percentile is always safe in (0, 100]; include 100 for "no reduction"
         param_grid = _pg_add(param_grid, "percentile__percentile", percs)
-# --- end feature-selection tuning block ---
 
 
-# 2) Pick the right scoring metric
 if config.model_type == "regression":
     scoring = config.scoring_regression
 else:
     scoring = config.scoring_classification
 
-# 3) Run hyperparameter search if enabled and grid isn’t empty
 if config.enable_tuning and param_grid:
     if config.search_type == "grid":
         search = GridSearchCV(
@@ -726,7 +673,7 @@ if config.enable_tuning and param_grid:
             verbose=config.verbose,
             refit=config.refit,
         )
-    else:  # randomized search
+    else:
         search = RandomizedSearchCV(
             estimator=pipeline,
             param_distributions=param_grid,
@@ -743,7 +690,6 @@ if config.enable_tuning and param_grid:
     best_pipeline = search.best_estimator_
 
 else:
-    # No tuning: apply defaults to the pipeline's final model step
     pipeline.named_steps["model"].set_params(
         **config.default_params.get(config.model, {})
     )
@@ -762,7 +708,6 @@ else:
         results_messages += f"  {name}: {val}\n"
 
 
-# 7. Evaluate with cross-validation
 if config.model_type == "regression":
     scores = cross_validate(
         best_pipeline,
@@ -778,10 +723,8 @@ if config.model_type == "regression":
         v = scores[f"test_{m}"]
         fmt = f"{v.mean():.4f} ± {v.std():.4f}"
         if config.show_metric_names:
-            # print with metric name
             print(f" {m:30}: {fmt}")
         else:
-            # just the numbers
             print(fmt)
 
 
@@ -804,7 +747,6 @@ else:
         else:
             results_messages += f"{fmt}\n"
 
-    # 8. Save trained model
     if config.save_model:
         os.makedirs(config.output_dir, exist_ok=True)
         filepath = os.path.join(config.output_dir, config.model_file)
@@ -817,22 +759,18 @@ elapsed = end_time - start_time
 results_messages += f"Total runtime: {elapsed:.2f} seconds\n"
 
 
-# Figure out which metrics actually ran (robust to config changes)
 metric_names = [k[5:] for k in scores.keys() if k.startswith("test_")]
 
-# Best params: from search if we tuned, else from defaults
 if "search" in locals():
     raw_params = search.best_params_
 else:
     raw_params = config.default_params.get(config.model, {})
 
-# Strip pipeline prefixes so the table is cleaner
 clean_params = {
     k.replace("model__estimator__", "").replace("model__", ""): v
     for k, v in raw_params.items()
 }
 
-# Build one-row record
 row = {
     "timestamp": datetime.now().isoformat(timespec="seconds"),
     "model": config.model,
@@ -845,7 +783,6 @@ row = {
     "runtime_sec": float(elapsed),
     "n_rows": int(len(df)),
     "n_features_raw": int(X.shape[1]),
-    # columns used / dropped
     "used_num_cols": json.dumps(existing_num_cols),
     "used_cat_cols": json.dumps(existing_cat_cols),
     "dropped_missing_num": json.dumps(sorted(list(miss_num))),
@@ -854,18 +791,15 @@ row = {
     "selected_columns": (
         json.dumps(config.select_columns) if config.select_columns else "all"
     ),
-    # best params (json to keep one cell)
     "best_params": json.dumps(clean_params, default=str),
 }
 
-# Add metric means/stds as flat columns, e.g. f1_macro_mean, f1_macro_std
 for m in metric_names:
     vals = scores.get(f"test_{m}")
     if vals is not None:
         row[f"{m}_mean"] = float(np.mean(vals))
         row[f"{m}_std"] = float(np.std(vals))
 
-# Write or append
 out_dir = getattr(config, "output_dir", ".")
 os.makedirs(out_dir, exist_ok=True)
 csv_path = os.path.join(out_dir, "result_table.csv")
@@ -880,7 +814,6 @@ result_df.to_csv(
 )
 
 results_messages += f"Results appended to {csv_path}\n"
-# === end append block ===
 
 print(results_messages)
 
